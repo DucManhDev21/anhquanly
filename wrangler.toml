@@ -1,0 +1,29 @@
+name = "quan-gia-hai-huoc"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[vars]
+# Username của bot, KHÔNG có dấu @ (ví dụ: QuanGiaHaiHuocBot)
+BOT_USERNAME = "TEN_BOT_CUA_BAN"
+DEFAULT_CITY = "Hải Phòng"
+TIMEZONE = "Asia/Ho_Chi_Minh"
+
+[[kv_namespaces]]
+binding = "BOT_KV"
+id = "THAY_KV_ID_CUA_BAN"
+
+[[d1_databases]]
+binding = "BOT_DB"
+database_name = "quan-gia-db"
+database_id = "THAY_D1_ID_CUA_BAN"
+
+# Cron tính theo UTC. Việt Nam = UTC+7:
+#   07:00 VN = 00:00 UTC  -> nhắc buổi sáng
+#   12:00 VN = 05:00 UTC  -> nhắc buổi trưa
+#   19:00 VN = 12:00 UTC  -> nhắc buổi tối
+[triggers]
+crons = ["0 0 * * *", "0 5 * * *", "0 12 * * *"]
+
+[observability]
+enabled = true
